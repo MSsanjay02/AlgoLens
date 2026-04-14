@@ -1,0 +1,99 @@
+/* AlgoLens — LeetCode Side Panel */
+
+#algolens-panel {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 300px;
+  background: #0a0b0f;
+  border: 1px solid #1f2535;
+  border-radius: 14px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,255,179,0.08);
+  z-index: 99999;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  overflow: hidden;
+  transition: opacity 0.2s;
+}
+
+#algolens-panel.al-hidden { opacity: 0; pointer-events: none; }
+
+.al-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid #1f2535;
+  background: #111318;
+}
+
+.al-logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #00ffb3;
+  letter-spacing: -0.3px;
+}
+
+.al-close {
+  background: none; border: none; cursor: pointer;
+  color: #4a5568; font-size: 18px; line-height: 1;
+  padding: 0 2px;
+  transition: color 0.15s;
+}
+.al-close:hover { color: #ff4d6d; }
+
+.al-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+
+.al-analyze-btn {
+  background: linear-gradient(135deg, #00ffb3, #00d4ff);
+  border: none; border-radius: 8px;
+  color: #050608; font-weight: 700; font-size: 12px;
+  padding: 10px 14px; cursor: pointer; width: 100%;
+  transition: opacity 0.2s;
+}
+.al-analyze-btn:hover { opacity: 0.85; }
+
+.al-result { display: flex; flex-direction: column; gap: 8px; }
+
+.al-row { display: flex; gap: 8px; }
+.al-chip {
+  flex: 1; background: #111318; border-radius: 8px;
+  padding: 10px; border: 1px solid #1f2535;
+}
+.time-chip { border-top: 2px solid #00ffb3; }
+.space-chip { border-top: 2px solid #7c6fff; }
+
+.al-chip-label {
+  display: block; font-size: 9px; font-weight: 700;
+  letter-spacing: 1px; color: #4a5568; margin-bottom: 4px;
+}
+.al-chip-val {
+  display: block; font-family: monospace; font-size: 16px;
+  font-weight: 700;
+}
+.time-chip .al-chip-val { color: #00ffb3; }
+.space-chip .al-chip-val { color: #7c6fff; }
+
+.al-explain { font-size: 11px; line-height: 1.6; color: #7b8db0; }
+.al-step { margin-bottom: 3px; }
+.al-step b { color: #e2e8f0; }
+
+.al-opt {
+  background: rgba(255,209,102,0.06);
+  border: 1px solid rgba(255,209,102,0.2);
+  border-radius: 8px; padding: 9px 10px;
+  font-size: 11px; color: #ffd166; line-height: 1.5;
+}
+
+.al-loading { color: #7b8db0; font-size: 12px; text-align: center; padding: 8px; }
+
+.al-error {
+  background: rgba(255,77,109,0.08);
+  border: 1px solid rgba(255,77,109,0.2);
+  border-radius: 8px; padding: 9px;
+  color: #ff4d6d; font-size: 11px;
+}
+
+.hidden { display: none !important; }

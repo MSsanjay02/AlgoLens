@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AlgoLens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="#00ffb3" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M2 17l10 5 10-5" stroke="#00ffb3" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M2 12l10 5 10-5" stroke="#7c6fff" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="logo-text">AlgoLens</span>
+      </div>
+      <button class="settings-btn" id="settingsBtn" title="Settings">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel hidden" id="settingsPanel">
+      <div class="settings-title">AI Provider</div>
+      <div class="provider-tabs" id="providerTabs">
+        <button class="ptab active" data-provider="anthropic">Anthropic</button>
+        <button class="ptab" data-provider="openai">OpenAI</button>
+        <button class="ptab" data-provider="gemini">Gemini</button>
+      </div>
+      <div class="provider-info" id="infoAnthropic">
+        <span class="info-model">claude-sonnet-4-20250514</span>
+        <a class="info-link" href="https://console.anthropic.com" target="_blank">Get key ↗</a>
+      </div>
+      <div class="provider-info hidden" id="infoOpenai">
+        <span class="info-model">gpt-4o-mini</span>
+        <a class="info-link" href="https://platform.openai.com/api-keys" target="_blank">Get key ↗</a>
+      </div>
+      <div class="provider-info hidden" id="infoGemini">
+        <span class="info-model">gemini-2.5-flash</span>
+        <a class="info-link" href="https://aistudio.google.com/app/apikey" target="_blank">Get key ↗</a>
+      </div>
+      <label class="settings-label" style="margin-top:10px">API Key</label>
+      <div class="key-row">
+        <input type="password" class="api-input" id="apiKeyInput" placeholder="Paste API key here…" autocomplete="off"/>
+        <button class="eye-btn" id="eyeBtn">👁</button>
+      </div>
+      <button class="btn-save" id="saveApiKey">Save Settings</button>
+      <p class="settings-hint">🔒 Stored locally. Sent only to your selected AI provider.</p>
+    </div>
+
+    <main class="main">
+      <div class="section">
+        <div class="section-label">
+          <span class="dot dot-green"></span>Paste your code
+          <span class="lang-tag" id="langTag">auto-detect</span>
+        </div>
+        <div class="editor-wrap">
+          <textarea id="codeInput" class="code-editor" spellcheck="false"
+            placeholder="// paste your algorithm here&#10;for (int i = 0; i &lt; n; i++) {&#10;   for (int j = 0; j &lt; n; j++) {&#10;      // nested → O(n²)&#10;   }&#10;}"></textarea>
+          <button class="clear-btn" id="clearBtn">✕ Clear</button>
+        </div>
+      </div>
+
+      <button class="analyze-btn" id="analyzeBtn">
+        <span class="btn-inner">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Analyze Complexity
+        </span>
+        <div class="btn-shimmer"></div>
+      </button>
+
+      <div class="nokey-banner hidden" id="nokeyBanner">
+        ⚠ No API key — click <strong>Settings ⚙</strong> above to add one.
+      </div>
+
+      <div class="loading hidden" id="loading">
+        <div class="loader-bars">
+          <div class="bar"></div><div class="bar"></div>
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+        <span class="loading-text" id="loadingText">Analyzing…</span>
+      </div>
+
+      <div class="results hidden" id="results">
+        <div class="complexity-row">
+          <div class="complexity-card time-card">
+            <div class="card-label">TIME</div>
+            <div class="card-value" id="timeVal">—</div>
+            <div class="card-rating" id="timeRating"></div>
+          </div>
+          <div class="complexity-card space-card">
+            <div class="card-label">SPACE</div>
+            <div class="card-value" id="spaceVal">—</div>
+            <div class="card-rating" id="spaceRating"></div>
+          </div>
+        </div>
+
+        <div class="chart-section">
+          <div class="section-label"><span class="dot dot-purple"></span>Growth Curve</div>
+          <div class="chart-wrap"><canvas id="growthChart"></canvas></div>
+        </div>
+
+        <div class="ops-section">
+          <div class="section-label"><span class="dot dot-cyan"></span>Operation Count</div>
+          <table class="ops-table">
+            <thead><tr><th>Input n</th><th>~ Operations</th><th>Speed</th></tr></thead>
+            <tbody id="opsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="loop-section hidden" id="loopSection">
+          <div class="section-label"><span class="dot dot-orange"></span>Loop Structure</div>
+          <div class="loop-tree" id="loopTree"></div>
+        </div>
+
+        <div class="explain-section">
+          <div class="section-label"><span class="dot dot-green"></span>Explanation</div>
+          <div class="explain-box" id="explainBox"></div>
+        </div>
+
+        <div class="opt-section hidden" id="optSection">
+          <div class="section-label"><span class="dot dot-yellow"></span>Optimization Tip</div>
+          <div class="opt-box" id="optBox"></div>
+        </div>
+      </div>
+
+      <div class="error-box hidden" id="errorBox">
+        <span id="errorMsg"></span>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span id="footerProvider">AlgoLens v1.1</span>
+      <span class="footer-sep">·</span>
+      <span>AI complexity analysis</span>
+    </footer>
+  </div>
+
+  <script src="minichart.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
